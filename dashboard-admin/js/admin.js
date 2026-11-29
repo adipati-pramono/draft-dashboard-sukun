@@ -3,7 +3,7 @@
    State changes (mapping & delete) persist to localStorage.
    ========================================================= */
 (() => {
-  const STORAGE_KEY = 'sukun-admin-customers-v1';
+  const STORAGE_KEY = 'sukun-admin-customers-v2';
   const PAGE_SIZE = 8;
   const NONE = '__none__';
 

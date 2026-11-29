@@ -30,16 +30,16 @@ const DATA = {
   },
 
   products: [
-    { name: 'Sukun Original', short: 'Original', color: '#92400e', omzet: 1420, qty: 380000, growth: 14.2, stock: 1840, min: 1200 },
-    { name: 'Sukun Mild', short: 'Mild', color: '#b45309', omzet: 1265, qty: 342000, growth: 9.8, stock: 1465, min: 1000 },
-    { name: 'Sukun Menthol', short: 'Menthol', color: '#d97706', omzet: 742, qty: 198000, growth: -2.4, stock: 620, min: 750 },
-    { name: 'Sukun Filter', short: 'Filter', color: '#f59e0b', omzet: 654, qty: 214000, growth: 5.1, stock: 980, min: 900 },
-    { name: 'Sukun Kretek', short: 'Kretek', color: '#fbbf24', omzet: 540, qty: 150500, growth: -6.3, stock: 310, min: 500 }
+    { name: 'Sukun Special', short: 'Special', color: '#92400e', omzet: 1420, qty: 380000, growth: 14.2, stock: 1840, min: 1200 },
+    { name: 'Sukun Executive', short: 'Executive', color: '#b45309', omzet: 1265, qty: 342000, growth: 9.8, stock: 1465, min: 1000 },
+    { name: 'Sukun Premiere', short: 'Premiere', color: '#d97706', omzet: 742, qty: 198000, growth: -2.4, stock: 620, min: 750 },
+    { name: 'Sukun Kingsize Filter', short: 'Kingsize', color: '#f59e0b', omzet: 654, qty: 214000, growth: 5.1, stock: 980, min: 900 },
+    { name: 'Sukun 2000', short: '2000', color: '#fbbf24', omzet: 540, qty: 150500, growth: -6.3, stock: 310, min: 500 }
   ],
 
   branches: [
     {
-      name: 'Cabang Jakarta', short: 'Jakarta', color: '#92400e',
+      name: 'C01 Jakarta', short: 'C01 Jakarta', color: '#92400e',
       omzet: 1245, target: 1260, qty: 335000, growth: 12.8,
       lancar: 170, b30: 72, b60: 32, b90: 12.4,
       kasMasuk: 1280, kasKeluar: 980,
@@ -47,7 +47,7 @@ const DATA = {
       transaksi: 1884, customersAktif: 118, customersBaru: 248
     },
     {
-      name: 'Cabang Surabaya', short: 'Surabaya', color: '#b45309',
+      name: 'C02 Surabaya', short: 'C02 Surabaya', color: '#b45309',
       omzet: 1010, target: 1000, qty: 282000, growth: 8.4,
       lancar: 120, b30: 52, b60: 30, b90: 12.8,
       kasMasuk: 1020, kasKeluar: 770,
@@ -55,7 +55,7 @@ const DATA = {
       transaksi: 1432, customersAktif: 82, customersBaru: 172
     },
     {
-      name: 'Cabang Semarang', short: 'Semarang', color: '#d97706',
+      name: 'C03 Semarang', short: 'C03 Semarang', color: '#d97706',
       omzet: 864, target: 840, qty: 241000, growth: 6.9,
       lancar: 90, b30: 36, b60: 18, b90: 8.6,
       kasMasuk: 860, kasKeluar: 660,
@@ -63,7 +63,7 @@ const DATA = {
       transaksi: 1106, customersAktif: 61, customersBaru: 126
     },
     {
-      name: 'Cabang Bandung', short: 'Bandung', color: '#f59e0b',
+      name: 'C04 Bandung', short: 'C04 Bandung', color: '#f59e0b',
       omzet: 742, target: 760, qty: 207000, growth: 10.1,
       lancar: 58, b30: 24, b60: 12, b90: 7.2,
       kasMasuk: 710, kasKeluar: 545,
@@ -71,7 +71,7 @@ const DATA = {
       transaksi: 862, customersAktif: 44, customersBaru: 92
     },
     {
-      name: 'Cabang Medan', short: 'Medan', color: '#fbbf24',
+      name: 'C05 Medan', short: 'C05 Medan', color: '#fbbf24',
       omzet: 468, target: 500, qty: 133000, growth: -3.6,
       lancar: 30, b30: 18, b60: 14, b90: 6.4,
       kasMasuk: 512, kasKeluar: 402,
@@ -79,7 +79,7 @@ const DATA = {
       transaksi: 458, customersAktif: 25, customersBaru: 48
     },
     {
-      name: 'Cabang Makassar', short: 'Makassar', color: '#a8a29e',
+      name: 'C06 Makassar', short: 'C06 Makassar', color: '#a8a29e',
       omzet: 292, target: 260, qty: 86500, growth: 4.7,
       lancar: 12, b30: 8, b60: 6, b90: 13,
       kasMasuk: 279, kasKeluar: 218,
@@ -89,22 +89,22 @@ const DATA = {
   ],
 
   customers: [
-    { name: 'PT Sumber Rejeki', branch: 'Cabang Jakarta', segmen: 'Grosir', omzet: 812, qty: 224000, growth: 15.6, lancar: 110, b30: 46, b60: 20, b90: 10.4 },
-    { name: 'UD Makmur Abadi', branch: 'Cabang Surabaya', segmen: 'Grosir', omzet: 748, qty: 208000, growth: 7.2, lancar: 88, b30: 34, b60: 14, b90: 6.8 },
-    { name: 'CV Tiga Bintang', branch: 'Cabang Semarang', segmen: 'Toko Ritel', omzet: 665, qty: 186000, growth: 4.9, lancar: 50, b30: 28, b60: 12, b90: 8.6 },
-    { name: 'PT Anugerah Jaya', branch: 'Cabang Jakarta', segmen: 'Ritel Modern', omzet: 598, qty: 168000, growth: 11.3, lancar: 80, b30: 26, b60: 12, b90: 6.6 },
-    { name: 'Toko Sinar Jaya', branch: 'Cabang Bandung', segmen: 'Toko Ritel', omzet: 512, qty: 142000, growth: -1.8, lancar: 58, b30: 22, b60: 10, b90: 6.2 },
-    { name: 'UD Berkah Sentosa', branch: 'Cabang Surabaya', segmen: 'Toko Ritel', omzet: 468, qty: 131000, growth: 6.4, lancar: 54, b30: 20, b60: 10, b90: 4.4 },
-    { name: 'PT Mitra Niaga', branch: 'Cabang Medan', segmen: 'Horeka', omzet: 438, qty: 122000, growth: 2.7, lancar: 30, b30: 20, b60: 16, b90: 6.6 },
-    { name: 'CV Karya Mandiri', branch: 'Cabang Makassar', segmen: 'Toko Ritel', omzet: 380, qty: 103500, growth: -4.2, lancar: 10, b30: 14, b60: 18, b90: 10.8 }
+    { name: 'PT Sumber Rejeki', branch: 'C01 Jakarta', segmen: 'Grosir', omzet: 812, qty: 224000, growth: 15.6, lancar: 110, b30: 46, b60: 20, b90: 10.4 },
+    { name: 'UD Makmur Abadi', branch: 'C02 Surabaya', segmen: 'Grosir', omzet: 748, qty: 208000, growth: 7.2, lancar: 88, b30: 34, b60: 14, b90: 6.8 },
+    { name: 'CV Tiga Bintang', branch: 'C03 Semarang', segmen: 'Toko Ritel', omzet: 665, qty: 186000, growth: 4.9, lancar: 50, b30: 28, b60: 12, b90: 8.6 },
+    { name: 'PT Anugerah Jaya', branch: 'C01 Jakarta', segmen: 'Ritel Modern', omzet: 598, qty: 168000, growth: 11.3, lancar: 80, b30: 26, b60: 12, b90: 6.6 },
+    { name: 'Toko Sinar Jaya', branch: 'C04 Bandung', segmen: 'Toko Ritel', omzet: 512, qty: 142000, growth: -1.8, lancar: 58, b30: 22, b60: 10, b90: 6.2 },
+    { name: 'UD Berkah Sentosa', branch: 'C02 Surabaya', segmen: 'Toko Ritel', omzet: 468, qty: 131000, growth: 6.4, lancar: 54, b30: 20, b60: 10, b90: 4.4 },
+    { name: 'PT Mitra Niaga', branch: 'C05 Medan', segmen: 'Horeka', omzet: 438, qty: 122000, growth: 2.7, lancar: 30, b30: 20, b60: 16, b90: 6.6 },
+    { name: 'CV Karya Mandiri', branch: 'C06 Makassar', segmen: 'Toko Ritel', omzet: 380, qty: 103500, growth: -4.2, lancar: 10, b30: 14, b60: 18, b90: 10.8 }
   ],
 
   sales: [
-    { name: 'Citra M.', branch: 'Cabang Jakarta', omzet: 1145, qty: 318000, growth: 13.9, visitsTarget: 120, visitsReal: 136, lancar: 140, b30: 56, b60: 26, b90: 16.6 },
-    { name: 'Andi P.', branch: 'Cabang Surabaya', omzet: 1060, qty: 294000, growth: 8.7, visitsTarget: 120, visitsReal: 128, lancar: 120, b30: 50, b60: 22, b90: 12.8 },
-    { name: 'Eka R.', branch: 'Cabang Semarang', omzet: 945, qty: 262000, growth: 6.1, visitsTarget: 120, visitsReal: 121, lancar: 100, b30: 44, b60: 22, b90: 10.2 },
-    { name: 'Budi S.', branch: 'Cabang Bandung', omzet: 812, qty: 225000, growth: 3.4, visitsTarget: 120, visitsReal: 114, lancar: 80, b30: 36, b60: 22, b90: 10.4 },
-    { name: 'Dedi K.', branch: 'Cabang Medan', omzet: 659, qty: 185500, growth: -5.8, visitsTarget: 120, visitsReal: 102, lancar: 40, b30: 24, b60: 20, b90: 10.4 }
+    { name: 'Citra M.', branch: 'C01 Jakarta', omzet: 1145, qty: 318000, growth: 13.9, visitsTarget: 120, visitsReal: 136, lancar: 140, b30: 56, b60: 26, b90: 16.6 },
+    { name: 'Andi P.', branch: 'C02 Surabaya', omzet: 1060, qty: 294000, growth: 8.7, visitsTarget: 120, visitsReal: 128, lancar: 120, b30: 50, b60: 22, b90: 12.8 },
+    { name: 'Eka R.', branch: 'C03 Semarang', omzet: 945, qty: 262000, growth: 6.1, visitsTarget: 120, visitsReal: 121, lancar: 100, b30: 44, b60: 22, b90: 10.2 },
+    { name: 'Budi S.', branch: 'C04 Bandung', omzet: 812, qty: 225000, growth: 3.4, visitsTarget: 120, visitsReal: 114, lancar: 80, b30: 36, b60: 22, b90: 10.4 },
+    { name: 'Dedi K.', branch: 'C05 Medan', omzet: 659, qty: 185500, growth: -5.8, visitsTarget: 120, visitsReal: 102, lancar: 40, b30: 24, b60: 20, b90: 10.4 }
   ],
 
   aging: [
