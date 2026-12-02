@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#171412" />
+  <meta name="theme-color" content="#1f173e" />
   <title>Detail Kunjungan Sales — Sukun Group</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d97706'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='bold' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f173e'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='bold' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -74,6 +74,15 @@
       <path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
       <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
     </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+    </symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+    </symbol>
   </svg>
 
   <div class="app">
@@ -127,6 +136,27 @@
           </a>
           <a class="nav-link" href="stok-detail.html#pov=produk" data-nav="stok">
             <svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg>Stok Produk
+          </a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label">Analitik</div>
+          <a class="nav-link" href="index.html#cabang" data-nav="cabang">
+            <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Performa Cabang
+          </a>
+          <a class="nav-link" href="index.html#insight" data-nav="insight">
+            <svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg>Insight
+          </a>
+          <a class="nav-link" href="index.html#action-plan" data-nav="action-plan">
+            <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Action Plan
+          </a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label">Master Data</div>
+          <a class="nav-link" href="admin/index.html">
+            <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Customer Toko
+          </a>
+          <a class="nav-link" href="admin/products.html">
+            <svg class="icon" aria-hidden="true"><use href="#i-package"/></svg>Produk
           </a>
         </div>
       </nav>
@@ -193,7 +223,7 @@
 
         <div class="pov-tabs" role="tablist" aria-label="Sudut pandang laporan">
           <button type="button" class="pov-tab active" data-pov="sales" role="tab">Sales <span class="count">5</span></button>
-          <button type="button" class="pov-tab" data-pov="cabang" role="tab">Cabang <span class="count">6</span></button>
+          <button type="button" class="pov-tab" data-pov="cabang" role="tab">Cabang <span class="count">65</span></button>
           <button type="button" class="pov-tab" data-pov="mingguan" role="tab">Mingguan <span class="count">4</span></button>
         </div>
 
@@ -300,6 +330,8 @@
 
   <script src="js/vendor/chart.umd.min.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/branches.js"></script>
+  <script src="js/customers.js"></script>
   <script>
     const DATA = {
       sales: [
@@ -309,14 +341,11 @@
         { name: 'Budi S.', target: 120, realisasi: 114 },
         { name: 'Dedi K.', target: 120, realisasi: 102 }
       ],
-      cabang: [
-        { name: 'C01 Jakarta', target: 160, realisasi: 168 },
-        { name: 'C02 Surabaya', target: 140, realisasi: 142 },
-        { name: 'C03 Semarang', target: 120, realisasi: 118 },
-        { name: 'C04 Bandung', target: 100, realisasi: 96 },
-        { name: 'C05 Medan', target: 50, realisasi: 48 },
-        { name: 'C06 Makassar', target: 30, realisasi: 29 }
-      ],
+      cabang: SUKUN_BRANCHES.map(branch => ({
+        name: branch.name,
+        target: branch.visitsTarget,
+        realisasi: branch.visitsReal
+      })),
       mingguan: [
         { name: 'Minggu 1', target: 150, realisasi: 142 },
         { name: 'Minggu 2', target: 150, realisasi: 151 },
@@ -332,11 +361,11 @@
     };
 
     const AVATAR_COLORS = [
-      { bg: '#fef3c7', fg: '#92400e' },
-      { bg: '#ccfbf1', fg: '#0f766e' },
-      { bg: '#e0e7ff', fg: '#4338ca' },
-      { bg: '#ffe4e6', fg: '#be123c' },
-      { bg: '#ede9fe', fg: '#6d28d9' },
+      { bg: '#efecfb', fg: '#2c2456' },
+      { bg: '#e4eef7', fg: '#2f5d8a' },
+      { bg: '#e7e3f7', fg: '#4b3f9a' },
+      { bg: '#f3e8ef', fg: '#9b4b70' },
+      { bg: '#ede9fe', fg: '#6a5aae' },
       { bg: '#dcfce7', fg: '#15803d' }
     ];
 
@@ -388,7 +417,7 @@
     const renderChart = () => {
       if (typeof Chart === 'undefined') return;
       if (visitChart) visitChart.destroy();
-      const rows = withMetrics().sort((a, b) => b.realisasi - a.realisasi);
+      const rows = withMetrics().sort((a, b) => b.realisasi - a.realisasi).slice(0, 12);
       const horizontal = pov === 'cabang';
 
       visitChart = new Chart($('chartVisit'), {
@@ -396,8 +425,8 @@
         data: {
           labels: rows.map(row => row.name),
           datasets: [
-            { label: 'Target', data: rows.map(row => row.target), backgroundColor: '#e7e5e4', borderRadius: 3, maxBarThickness: 20 },
-            { label: 'Realisasi', data: rows.map(row => row.realisasi), backgroundColor: '#d97706', borderRadius: 3, maxBarThickness: 20 }
+            { label: 'Target', data: rows.map(row => row.target), backgroundColor: '#e3dced', borderRadius: 3, maxBarThickness: 20 },
+            { label: 'Realisasi', data: rows.map(row => row.realisasi), backgroundColor: '#564aa3', borderRadius: 3, maxBarThickness: 20 }
           ]
         },
         options: {
@@ -417,13 +446,13 @@
             x: horizontal ? {
               beginAtZero: true,
               border: { display: false },
-              grid: { color: '#f1efeb' },
-              ticks: { color: '#a8a29e', font: { size: 10.5 } }
+              grid: { color: '#efeadd' },
+              ticks: { color: '#a9a2c2', font: { size: 10.5 } }
             } : gridX,
             y: horizontal ? {
               border: { display: false },
               grid: { display: false },
-              ticks: { color: '#44403c', font: { size: 11 } }
+              ticks: { color: '#4c4667', font: { size: 11 } }
             } : { ...gridY, ticks: { ...gridY.ticks, precision: 0 } }
           }
         }
@@ -431,9 +460,22 @@
     };
 
     const renderComposition = () => {
-      const rows = withMetrics().sort((a, b) => b.pct - a.pct);
+      let rows = withMetrics().sort((a, b) => b.pct - a.pct);
+      if (pov === 'cabang' && rows.length > 8) {
+        const rest = rows.slice(7);
+        const target = rest.reduce((sum, row) => sum + row.target, 0);
+        const realisasi = rest.reduce((sum, row) => sum + row.realisasi, 0);
+        rows = rows.slice(0, 7).concat({
+          name: 'Lainnya (' + rest.length + ' cabang)',
+          target,
+          realisasi,
+          pct: target ? realisasi / target * 100 : 0,
+          selisih: realisasi - target
+        });
+      }
+
       $('visitList').innerHTML = rows.map(row => {
-        const color = row.pct >= 100 ? '#0f766e' : row.pct >= 95 ? '#d97706' : '#dc2626';
+        const color = row.pct >= 100 ? '#2f5d8a' : row.pct >= 95 ? '#564aa3' : '#dc2626';
         return `
           <div class="contrib-item">
             <div class="contrib-head">
@@ -491,7 +533,7 @@
                 ${selisihCell}
                 <td class="num">
                   <div class="contrib">
-                    <div class="progress"><i style="width:${Math.min(100, row.pct).toFixed(1)}%;background:${row.pct >= 100 ? '#0f766e' : row.pct >= 95 ? '#d97706' : '#dc2626'}"></i></div>
+                    <div class="progress"><i style="width:${Math.min(100, row.pct).toFixed(1)}%;background:${row.pct >= 100 ? '#2f5d8a' : row.pct >= 95 ? '#564aa3' : '#dc2626'}"></i></div>
                     <span>${pctText(row.pct)}</span>
                   </div>
                 </td>
@@ -574,5 +616,6 @@
 
     renderAll();
   </script>
+  <script src="js/breakdown.js"></script>
 </body>
 </html>

@@ -38,22 +38,22 @@ const legendStyle = {
 const gridY = {
   beginAtZero: true,
   border: { display: false },
-  grid: { color: '#f1efeb' },
-  ticks: { maxTicksLimit: 5, color: '#a8a29e', font: { size: 10.5 } }
+  grid: { color: '#efeadd' },
+  ticks: { maxTicksLimit: 5, color: '#a9a2c2', font: { size: 10.5 } }
 };
 
 const gridX = {
   border: { display: false },
   grid: { display: false },
-  ticks: { color: '#a8a29e', font: { size: 10.5 } }
+  ticks: { color: '#a9a2c2', font: { size: 10.5 } }
 };
 
 if (typeof Chart !== 'undefined') {
   Chart.defaults.font.family = "'Inter', ui-sans-serif, system-ui, sans-serif";
   Chart.defaults.font.size = 11;
-  Chart.defaults.color = '#78716c';
-  Chart.defaults.borderColor = '#eceae6';
-  Chart.defaults.plugins.tooltip.backgroundColor = '#1c1917';
+  Chart.defaults.color = '#766f92';
+  Chart.defaults.borderColor = '#ebe5d8';
+  Chart.defaults.plugins.tooltip.backgroundColor = '#211b45';
   Chart.defaults.plugins.tooltip.padding = 10;
   Chart.defaults.plugins.tooltip.cornerRadius = 8;
   Chart.defaults.plugins.tooltip.boxPadding = 4;

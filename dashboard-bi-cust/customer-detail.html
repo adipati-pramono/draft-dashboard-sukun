@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#171412" />
+  <meta name="theme-color" content="#1f173e" />
   <title>Detail Customer Trend — Sukun Group</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d97706'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='bold' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f173e'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='bold' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -74,6 +74,15 @@
       <path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
       <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
     </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+    </symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+    </symbol>
   </svg>
 
   <div class="app">
@@ -127,6 +136,27 @@
           </a>
           <a class="nav-link" href="stok-detail.html#pov=produk" data-nav="stok">
             <svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg>Stok Produk
+          </a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label">Analitik</div>
+          <a class="nav-link" href="index.html#cabang" data-nav="cabang">
+            <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Performa Cabang
+          </a>
+          <a class="nav-link" href="index.html#insight" data-nav="insight">
+            <svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg>Insight
+          </a>
+          <a class="nav-link" href="index.html#action-plan" data-nav="action-plan">
+            <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Action Plan
+          </a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label">Master Data</div>
+          <a class="nav-link" href="admin/index.html">
+            <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Customer Toko
+          </a>
+          <a class="nav-link" href="admin/products.html">
+            <svg class="icon" aria-hidden="true"><use href="#i-package"/></svg>Produk
           </a>
         </div>
       </nav>
@@ -194,7 +224,7 @@
         <div class="pov-tabs" role="tablist" aria-label="Sudut pandang laporan">
           <button type="button" class="pov-tab active" data-pov="bulanan" role="tab">Bulanan <span class="count">12</span></button>
           <button type="button" class="pov-tab" data-pov="segmen" role="tab">Segmen <span class="count">4</span></button>
-          <button type="button" class="pov-tab" data-pov="cabang" role="tab">Cabang <span class="count">6</span></button>
+          <button type="button" class="pov-tab" data-pov="cabang" role="tab">Cabang <span class="count">65</span></button>
         </div>
 
         <section class="kpi-grid" aria-label="Ringkasan pelanggan">
@@ -300,6 +330,8 @@
 
   <script src="js/vendor/chart.umd.min.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/branches.js"></script>
+  <script src="js/customers.js"></script>
   <script>
     const MONTHLY = {
       baru: [48, 52, 45, 60, 55, 63, 58, 66, 61, 70, 64, 72],
@@ -313,14 +345,11 @@
         { name: 'Ritel Modern', aktif: 54, baru: 128 },
         { name: 'Horeka', aktif: 25, baru: 70 }
       ],
-      cabang: [
-        { name: 'C01 Jakarta', aktif: 118, baru: 248 },
-        { name: 'C02 Surabaya', aktif: 82, baru: 172 },
-        { name: 'C03 Semarang', aktif: 61, baru: 126 },
-        { name: 'C04 Bandung', aktif: 44, baru: 92 },
-        { name: 'C05 Medan', aktif: 25, baru: 48 },
-        { name: 'C06 Makassar', aktif: 13, baru: 28 }
-      ]
+      cabang: SUKUN_BRANCHES.map(branch => ({
+        name: branch.name,
+        aktif: branch.customersAktif,
+        baru: branch.customersBaru
+      }))
     };
 
     const META = {
@@ -332,13 +361,13 @@
     const MONTH_FULL = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
     const TOTAL_AKTIF = MONTHLY.baru[MONTHLY.baru.length - 1] + MONTHLY.repeat[MONTHLY.repeat.length - 1];
     const TOTAL_BARU = MONTHLY.baru.reduce((sum, value) => sum + value, 0);
-    const PALETTE = ['#d97706', '#0f766e', '#4338ca', '#be123c', '#6d28d9', '#15803d'];
+    const PALETTE = ['#564aa3', '#2f5d8a', '#4b3f9a', '#9b4b70', '#6a5aae', '#15803d'];
     const AVATAR_COLORS = [
-      { bg: '#fef3c7', fg: '#92400e' },
-      { bg: '#ccfbf1', fg: '#0f766e' },
-      { bg: '#e0e7ff', fg: '#4338ca' },
-      { bg: '#ffe4e6', fg: '#be123c' },
-      { bg: '#ede9fe', fg: '#6d28d9' },
+      { bg: '#efecfb', fg: '#2c2456' },
+      { bg: '#e4eef7', fg: '#2f5d8a' },
+      { bg: '#e7e3f7', fg: '#4b3f9a' },
+      { bg: '#f3e8ef', fg: '#9b4b70' },
+      { bg: '#ede9fe', fg: '#6a5aae' },
       { bg: '#dcfce7', fg: '#15803d' }
     ];
 
@@ -406,8 +435,8 @@
               {
                 label: 'Pelanggan Baru',
                 data: MONTHLY.baru,
-                borderColor: '#d97706',
-                backgroundColor: 'rgba(217, 119, 6, 0.10)',
+                borderColor: '#564aa3',
+                backgroundColor: 'rgba(86, 74, 163, 0.10)',
                 borderWidth: 2.5,
                 pointRadius: 2.5,
                 pointHoverRadius: 5,
@@ -417,8 +446,8 @@
               {
                 label: 'Repeat',
                 data: MONTHLY.repeat,
-                borderColor: '#0f766e',
-                backgroundColor: 'rgba(15, 118, 110, 0.06)',
+                borderColor: '#2f5d8a',
+                backgroundColor: 'rgba(47, 93, 138, 0.06)',
                 borderWidth: 2.5,
                 pointRadius: 2.5,
                 pointHoverRadius: 5,
@@ -442,7 +471,7 @@
           }
         });
       } else {
-        const rows = getRows().sort((a, b) => b.aktif - a.aktif);
+        const rows = getRows().sort((a, b) => b.aktif - a.aktif).slice(0, 12);
         custChart = new Chart($('chartCust'), {
           type: 'bar',
           data: {
@@ -472,13 +501,13 @@
               x: {
                 beginAtZero: true,
                 border: { display: false },
-                grid: { color: '#f1efeb' },
-                ticks: { color: '#a8a29e', font: { size: 10.5 }, precision: 0 }
+                grid: { color: '#efeadd' },
+                ticks: { color: '#a9a2c2', font: { size: 10.5 }, precision: 0 }
               },
               y: {
                 border: { display: false },
                 grid: { display: false },
-                ticks: { color: '#44403c', font: { size: 11 } }
+                ticks: { color: '#4c4667', font: { size: 11 } }
               }
             }
           }
@@ -494,8 +523,8 @@
       if (pov === 'bulanan') {
         const last = MONTHLY.baru.length - 1;
         items = [
-          { name: 'Pelanggan Baru', value: MONTHLY.baru[last], color: '#d97706', sub: 'Akuisisi Desember' },
-          { name: 'Repeat', value: MONTHLY.repeat[last], color: '#0f766e', sub: 'Pelanggan setia' }
+          { name: 'Pelanggan Baru', value: MONTHLY.baru[last], color: '#564aa3', sub: 'Akuisisi Desember' },
+          { name: 'Repeat', value: MONTHLY.repeat[last], color: '#2f5d8a', sub: 'Pelanggan setia' }
         ];
         footer = TOTAL_AKTIF + ' pelanggan aktif';
         note = 'Des 2026';
@@ -505,11 +534,22 @@
           .map((row, index) => ({
             name: row.name,
             value: row.aktif,
+            baru: row.baru,
             color: PALETTE[index % PALETTE.length],
             sub: 'Baru YTD: ' + idr.format(row.baru)
           }));
         footer = TOTAL_AKTIF + ' pelanggan aktif';
         note = DATA[pov].length + ' ' + META[pov].singular;
+        if (items.length > 8) {
+          const rest = items.slice(7);
+          items = items.slice(0, 7).concat({
+            name: 'Lainnya (' + rest.length + ' cabang)',
+            value: rest.reduce((sum, item) => sum + item.value, 0),
+            baru: rest.reduce((sum, item) => sum + item.baru, 0),
+            color: '#a9a2c2',
+            sub: 'Baru YTD: ' + idr.format(rest.reduce((sum, item) => sum + item.baru, 0))
+          });
+        }
       }
 
       const total = items.reduce((sum, item) => sum + item.value, 0);
@@ -563,7 +603,7 @@
                   <td class="num"><strong>${idr.format(row.total)}</strong></td>
                   <td class="num">
                     <div class="contrib">
-                      <div class="progress"><i style="width:${Math.min(100, row.rate).toFixed(1)}%;background:#0f766e"></i></div>
+                      <div class="progress"><i style="width:${Math.min(100, row.rate).toFixed(1)}%;background:#2f5d8a"></i></div>
                       <span>${pctText(row.rate)}</span>
                     </div>
                   </td>
@@ -611,6 +651,14 @@
 
       document.querySelectorAll('.pov-tab').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.pov === pov);
+        const count = btn.querySelector('.count');
+        if (count) {
+          count.textContent = btn.dataset.pov === 'bulanan'
+            ? MONTHLY.baru.length
+            : btn.dataset.pov === 'segmen'
+              ? DATA.segmen.length
+              : DATA.cabang.length;
+        }
       });
       setSidebarActive('customer');
 
@@ -668,5 +716,6 @@
 
     renderAll();
   </script>
+  <script src="js/breakdown.js"></script>
 </body>
 </html>

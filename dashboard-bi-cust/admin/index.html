@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#171412" />
+  <meta name="theme-color" content="#1f173e" />
   <meta name="description" content="Dashboard admin master data customer Sukun Group — daftar toko, pencarian, filter cabang, dan mapping customer." />
   <title>Master Data Customer — Sukun Group</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d97706'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='bold' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f173e'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='bold' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="../css/styles.css" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -22,6 +22,10 @@
     <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
       <path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+    </symbol>
+    <symbol id="i-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16.5 9.4 7.5 4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+      <path d="M3.27 6.96 12 12.01l8.73-5.05"/><path d="M12 22.08V12"/>
     </symbol>
     <symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
@@ -100,10 +104,13 @@
           <a class="nav-link" href="#mapping" data-nav="mapping">
             <svg class="icon" aria-hidden="true"><use href="#i-arrow-right-left"/></svg>Mapping Cabang
           </a>
+          <a class="nav-link" href="products.html">
+            <svg class="icon" aria-hidden="true"><use href="#i-package"/></svg>Produk
+          </a>
         </div>
         <div class="nav-group">
           <div class="nav-label">Laporan</div>
-          <a class="nav-link" href="../dashboard-bi/index.html">
+          <a class="nav-link" href="../index.html">
             <svg class="icon" aria-hidden="true"><use href="#i-trending-up"/></svg>BI Dashboard
           </a>
         </div>
@@ -278,10 +285,10 @@
           <div class="card-head">
             <div>
               <h2 id="h-mapping">Mapping Customer per Cabang</h2>
-              <p>Klik kartu cabang untuk memfilter daftar di atas, lalu gunakan aksi pindah pada baris customer.</p>
+              <p>Kartu menampilkan cabang yang memiliki customer. Klik kartu untuk memfilter daftar di atas, lalu gunakan aksi pindah pada baris customer.</p>
             </div>
             <div class="card-tools">
-              <span class="badge info" id="mappingBadge">6 cabang</span>
+              <span class="badge info" id="mappingBadge">65 cabang</span>
             </div>
           </div>
           <div class="branch-grid" id="branchGrid"></div>
@@ -352,7 +359,9 @@
 
   <div class="toast-region" id="toasts" aria-live="polite"></div>
 
-  <script src="js/app.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/branches.js"></script>
+  <script src="../js/customers.js"></script>
   <script src="js/customers.js"></script>
   <script src="js/admin.js"></script>
 </body>

@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd /home/adipati/Documents/Data/Project/sukun/sukun-draft/dasrboard-report && echo '--- branch name occurrences per file ---'; grep -rln --exclude-dir=.git -E 'Cabang \\(Jakarta|Surabaya|Semarang|Bandung|Medan|Makassar\\)' . | sort; echo '--- product name occurrences per file ---'; grep -rln --exclude-dir=.git -E 'Sukun \\(Original|Mild|Menthol|Filter|Kretek\\)' . | sort; echo '--- counts ---'; grep -rho --exclude-dir=.git -E 'Cabang \\(Jakarta|Surabaya|Semarang|Bandung|Medan|Makassar\\)' . | sort | uniq -c; grep -rho --exclude-dir=.git -E 'Sukun \\(Original|Mild|Menthol|Filter|Kretek\\)' . | sort | uniq -c)",
+      "Bash(cd /home/adipati/Documents/Data/Project/sukun/sukun-draft/dasrboard-report && find . -maxdepth 2 -type f \\\\\\( -name '*.html' -o -name '*.js' -o -name '*.css' \\\\\\) -not -path './.git/*' -not -path './.qoder/*' -not -path './draft-dashboard-sukun/*' | sort)",
+      "Bash(cd /home/adipati/Documents/Data/Project/sukun/sukun-draft/dasrboard-report && grep -RIn --exclude-dir=.git --exclude-dir=.qoder --exclude-dir=draft-dashboard-sukun -E 'DJO|Outlet|outlet|Distributor' . | head -80)"
+    ]
+  }
+}

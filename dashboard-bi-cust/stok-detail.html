@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#171412" />
+  <meta name="theme-color" content="#1f173e" />
   <title>Detail Stok Produk — Sukun Group</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d97706'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='bold' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f173e'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='bold' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -74,6 +74,15 @@
       <path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
       <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
     </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+    </symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+    </symbol>
   </svg>
 
   <div class="app">
@@ -127,6 +136,27 @@
           </a>
           <a class="nav-link active" href="stok-detail.html#pov=produk" data-nav="stok">
             <svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg>Stok Produk
+          </a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label">Analitik</div>
+          <a class="nav-link" href="index.html#cabang" data-nav="cabang">
+            <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Performa Cabang
+          </a>
+          <a class="nav-link" href="index.html#insight" data-nav="insight">
+            <svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg>Insight
+          </a>
+          <a class="nav-link" href="index.html#action-plan" data-nav="action-plan">
+            <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Action Plan
+          </a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label">Master Data</div>
+          <a class="nav-link" href="admin/index.html">
+            <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Customer Toko
+          </a>
+          <a class="nav-link" href="admin/products.html">
+            <svg class="icon" aria-hidden="true"><use href="#i-package"/></svg>Produk
           </a>
         </div>
       </nav>
@@ -299,6 +329,8 @@
 
   <script src="js/vendor/chart.umd.min.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/branches.js"></script>
+  <script src="js/customers.js"></script>
   <script>
     const DATA = {
       produk: [
@@ -323,14 +355,14 @@
     };
 
     const TOTAL = DATA.produk.reduce((sum, row) => sum + row.stok, 0);
-    const STATUS_COLORS = { Aman: '#0f766e', Menipis: '#d97706', Kritis: '#dc2626' };
-    const GUDANG_COLORS = ['#b45309', '#d97706', '#f59e0b', '#fbbf24', '#fcd34d'];
+    const STATUS_COLORS = { Aman: '#2f5d8a', Menipis: '#564aa3', Kritis: '#dc2626' };
+    const GUDANG_COLORS = ['#3d327a', '#564aa3', '#7c70c9', '#a79ce6', '#c4bcf2'];
     const AVATAR_COLORS = [
-      { bg: '#fef3c7', fg: '#92400e' },
-      { bg: '#ccfbf1', fg: '#0f766e' },
-      { bg: '#e0e7ff', fg: '#4338ca' },
-      { bg: '#ffe4e6', fg: '#be123c' },
-      { bg: '#ede9fe', fg: '#6d28d9' },
+      { bg: '#efecfb', fg: '#2c2456' },
+      { bg: '#e4eef7', fg: '#2f5d8a' },
+      { bg: '#e7e3f7', fg: '#4b3f9a' },
+      { bg: '#f3e8ef', fg: '#9b4b70' },
+      { bg: '#ede9fe', fg: '#6a5aae' },
       { bg: '#dcfce7', fg: '#15803d' }
     ];
 
@@ -396,7 +428,7 @@
                 borderRadius: 3,
                 maxBarThickness: 18
               },
-              { label: 'Minimum', data: rows.map(row => row.min), backgroundColor: '#e7e5e4', borderRadius: 3, maxBarThickness: 18 }
+              { label: 'Minimum', data: rows.map(row => row.min), backgroundColor: '#e3dced', borderRadius: 3, maxBarThickness: 18 }
             ]
           },
           options: {
@@ -420,13 +452,13 @@
               x: {
                 beginAtZero: true,
                 border: { display: false },
-                grid: { color: '#f1efeb' },
-                ticks: { color: '#a8a29e', font: { size: 10.5 }, callback: value => idr.format(value) }
+                grid: { color: '#efeadd' },
+                ticks: { color: '#a9a2c2', font: { size: 10.5 }, callback: value => idr.format(value) }
               },
               y: {
                 border: { display: false },
                 grid: { display: false },
-                ticks: { color: '#44403c', font: { size: 11 } }
+                ticks: { color: '#4c4667', font: { size: 11 } }
               }
             }
           }
@@ -461,13 +493,13 @@
               x: {
                 beginAtZero: true,
                 border: { display: false },
-                grid: { color: '#f1efeb' },
-                ticks: { color: '#a8a29e', font: { size: 10.5 }, callback: value => idr.format(value) }
+                grid: { color: '#efeadd' },
+                ticks: { color: '#a9a2c2', font: { size: 10.5 }, callback: value => idr.format(value) }
               },
               y: {
                 border: { display: false },
                 grid: { display: false },
-                ticks: { color: '#44403c', font: { size: 11 } }
+                ticks: { color: '#4c4667', font: { size: 11 } }
               }
             }
           }
@@ -638,5 +670,6 @@
 
     renderAll();
   </script>
+  <script src="js/breakdown.js"></script>
 </body>
 </html>

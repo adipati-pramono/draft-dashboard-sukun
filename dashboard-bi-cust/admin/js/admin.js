@@ -3,7 +3,7 @@
    State changes (mapping & delete) persist to localStorage.
    ========================================================= */
 (() => {
-  const STORAGE_KEY = 'sukun-admin-customers-v2';
+  const STORAGE_KEY = 'sukun-admin-customers-v4';
   const PAGE_SIZE = 8;
   const NONE = '__none__';
 
@@ -135,7 +135,7 @@
 
     tbody.innerHTML = rows.map(customer => {
       const branch = branchMap.get(customer.branch);
-      const color = branch ? branch.color : '#78716c';
+      const color = branch ? branch.color : '#766f92';
       const branchCell = branch
         ? `<span class="branch-tag"><i class="branch-dot" style="background:${branch.color}"></i>${escapeHtml(branch.short)}</span>`
         : '<span class="badge warn">Belum ter-mapping</span>';
@@ -224,13 +224,13 @@
     const items = BRANCHES.map(branch => {
       const count = customers.filter(customer => customer.branch === branch.name).length;
       return { key: branch.name, label: branch.short, count, color: branch.color, share: sharePct(count, total) };
-    });
+    }).filter(item => item.count > 0);
     const unmapped = customers.filter(customer => !customer.branch).length;
     items.push({
       key: NONE,
       label: 'Belum ter-mapping',
       count: unmapped,
-      color: '#a8a29e',
+      color: '#a9a2c2',
       share: sharePct(unmapped, total),
       unmapped: true
     });

@@ -18,11 +18,11 @@ const state = {
 };
 
 const AVATAR_COLORS = [
-  { bg: '#fef3c7', fg: '#92400e' },
-  { bg: '#ccfbf1', fg: '#0f766e' },
-  { bg: '#e0e7ff', fg: '#4338ca' },
-  { bg: '#ffe4e6', fg: '#be123c' },
-  { bg: '#ede9fe', fg: '#6d28d9' },
+  { bg: '#efecfb', fg: '#2c2456' },
+  { bg: '#e4eef7', fg: '#2f5d8a' },
+  { bg: '#e7e3f7', fg: '#4b3f9a' },
+  { bg: '#f3e8ef', fg: '#9b4b70' },
+  { bg: '#ede9fe', fg: '#6a5aae' },
   { bg: '#dcfce7', fg: '#15803d' }
 ];
 
@@ -207,7 +207,7 @@ const renderKpis = ctx => {
   $('kpiTargetBar').style.width = clamp(ctx.achievement, 2, 100) + '%';
   $('kpiTargetBar').style.background = ctx.achievement >= 100
     ? '#15803d'
-    : ctx.achievement >= 95 ? '#d97706' : '#dc2626';
+    : ctx.achievement >= 95 ? '#564aa3' : '#dc2626';
 
   $('kpiPiutangValue').textContent = rpJt(round1(ctx.piutang.total));
   setDelta('kpiPiutangDelta', ctx.piutang.overduePct >= 15 ? 'neg' : 'pos', null,
@@ -268,8 +268,8 @@ const renderOmzetChart = ctx => {
         {
           label: 'Realisasi',
           data: realisasi,
-          backgroundColor: '#d97706',
-          hoverBackgroundColor: '#b45309',
+          backgroundColor: '#564aa3',
+          hoverBackgroundColor: '#3d327a',
           borderRadius: 5,
           maxBarThickness: 26
         },
@@ -277,7 +277,7 @@ const renderOmzetChart = ctx => {
           type: 'line',
           label: 'Target',
           data: target,
-          borderColor: '#a8a29e',
+          borderColor: '#a9a2c2',
           borderDash: [5, 4],
           borderWidth: 2,
           pointRadius: 0,
@@ -424,16 +424,16 @@ const renderKasChart = ctx => {
         {
           label: 'Kas Masuk',
           data: masuk,
-          backgroundColor: '#0f766e',
-          hoverBackgroundColor: '#115e59',
+          backgroundColor: '#2f5d8a',
+          hoverBackgroundColor: '#24456d',
           borderRadius: 4,
           maxBarThickness: 12
         },
         {
           label: 'Kas Keluar',
           data: keluar,
-          backgroundColor: '#f43f5e',
-          hoverBackgroundColor: '#e11d48',
+          backgroundColor: '#a3537c',
+          hoverBackgroundColor: '#8f4569',
           borderRadius: 4,
           maxBarThickness: 12
         }
@@ -478,27 +478,27 @@ const renderCustomerChart = ctx => {
         {
           label: 'Pelanggan Baru',
           data: baru,
-          borderColor: '#d97706',
-          backgroundColor: 'rgba(217, 119, 6, .06)',
+          borderColor: '#564aa3',
+          backgroundColor: 'rgba(86, 74, 163, .06)',
           fill: true,
           tension: .4,
           borderWidth: 2,
           pointRadius: 3,
           pointBackgroundColor: '#ffffff',
-          pointBorderColor: '#d97706',
+          pointBorderColor: '#564aa3',
           pointBorderWidth: 2
         },
         {
           label: 'Pelanggan Repeat',
           data: repeat,
-          borderColor: '#0f766e',
+          borderColor: '#2f5d8a',
           backgroundColor: 'transparent',
           fill: false,
           tension: .4,
           borderWidth: 2,
           pointRadius: 3,
           pointBackgroundColor: '#ffffff',
-          pointBorderColor: '#0f766e',
+          pointBorderColor: '#2f5d8a',
           pointBorderWidth: 2
         }
       ]
@@ -524,11 +524,14 @@ const renderCustomerChart = ctx => {
 };
 
 const renderKunjunganChart = ctx => {
-  const labels = DATA.branches.map(branch => branch.short);
-  const target = DATA.branches.map(branch => branch.visitsTarget);
-  const realisasi = DATA.branches.map(branch => branch.visitsReal);
-  const colors = DATA.branches.map(branch =>
-    ctx.branch && branch.name === ctx.branch.name ? '#b45309' : '#d97706');
+  const visible = [...DATA.branches]
+    .sort((a, b) => b.visitsReal - a.visitsReal)
+    .slice(0, 12);
+  const labels = visible.map(branch => branch.short);
+  const target = visible.map(branch => branch.visitsTarget);
+  const realisasi = visible.map(branch => branch.visitsReal);
+  const colors = visible.map(branch =>
+    ctx.branch && branch.name === ctx.branch.name ? '#3d327a' : '#564aa3');
 
   mountChart('kunjungan', $('chartKunjungan'), {
     type: 'bar',
@@ -545,7 +548,7 @@ const renderKunjunganChart = ctx => {
         {
           label: 'Target',
           data: target,
-          backgroundColor: '#e7e5e4',
+          backgroundColor: '#e3dced',
           borderRadius: 4,
           maxBarThickness: 12
         }
@@ -571,13 +574,13 @@ const renderKunjunganChart = ctx => {
         x: {
           beginAtZero: true,
           border: { display: false },
-          grid: { color: '#f1efeb' },
-          ticks: { color: '#a8a29e', font: { size: 10.5 } }
+          grid: { color: '#efeadd' },
+          ticks: { color: '#a9a2c2', font: { size: 10.5 } }
         },
         y: {
           border: { display: false },
           grid: { display: false },
-          ticks: { color: '#44403c', font: { size: 11 } }
+          ticks: { color: '#4c4667', font: { size: 11 } }
         }
       }
     }
@@ -594,14 +597,14 @@ const renderTransaksiChart = ctx => {
       labels: Array.from({ length: daily.length }, (_, index) => index + 1),
       datasets: [{
         data: daily,
-        borderColor: '#4338ca',
-        backgroundColor: 'rgba(67, 56, 202, .08)',
+        borderColor: '#4b3f9a',
+        backgroundColor: 'rgba(75, 63, 154, .08)',
         fill: true,
         tension: .35,
         borderWidth: 2,
         pointRadius: 0,
         pointHoverRadius: 4,
-        pointHoverBackgroundColor: '#4338ca',
+        pointHoverBackgroundColor: '#4b3f9a',
         pointHoverBorderColor: '#ffffff',
         pointHoverBorderWidth: 2
       }]
@@ -762,7 +765,7 @@ const renderTopCustomers = ctx => {
             <td class="num">${rpJt(Math.round(customer.omzet))}</td>
             <td class="num">
               <div class="contrib">
-                <div class="progress"><i style="width:${clamp(customer.share, 0, 100)}%;background:#d97706"></i></div>
+                <div class="progress"><i style="width:${clamp(customer.share, 0, 100)}%;background:#564aa3"></i></div>
                 <b>${pctText(customer.share)}</b>
               </div>
             </td>
@@ -795,7 +798,7 @@ const renderSales = ctx => {
           <span class="entity-name">${escapeHtml(sales.name)}</span>
           <b>${rpJuta(sales.omzet)}</b>
         </div>
-        <div class="progress"><i style="width:${clamp(share, 0, 100)}%;background:#d97706"></i></div>
+        <div class="progress"><i style="width:${clamp(share, 0, 100)}%;background:#564aa3"></i></div>
         <div class="leader-sub">
           <span>${pctText(share)} kontribusi</span>
           <span>${idr.format(sales.visitsReal)} kunjungan · ${pctText(visitPct)} target</span>
@@ -813,7 +816,7 @@ const renderStock = () => {
   $('stockBody').innerHTML = rows.length
     ? rows.map(product => {
         const badge = product.status === 'Aman' ? 'ok' : product.status === 'Menipis' ? 'warn' : 'bad';
-        const color = product.status === 'Aman' ? '#15803d' : product.status === 'Menipis' ? '#d97706' : '#dc2626';
+        const color = product.status === 'Aman' ? '#15803d' : product.status === 'Menipis' ? '#564aa3' : '#dc2626';
         return `
           <tr>
             <td><div class="prod"><span class="prod-dot" style="background:${product.color}"></span>${escapeHtml(product.name)}</div></td>
@@ -930,6 +933,7 @@ const renderActionPlan = ctx => {
     ? rows.find(row => row.name === ctx.branch.name)
     : [...rows].sort((a, b) => a.achievement - b.achievement)[0];
   const weakestVisit = [...DATA.branches]
+    .filter(branch => branch.visitsTarget >= 5)
     .sort((a, b) => sharePct(a.visitsReal, a.visitsTarget) - sharePct(b.visitsReal, b.visitsTarget))[0];
   const visitFocus = ctx.branch || weakestVisit;
   const visitRate = sharePct(visitFocus.visitsReal, visitFocus.visitsTarget);
@@ -1079,8 +1083,7 @@ const renderLabels = ctx => {
   $('visitBadge').textContent = pctText(ctx.visitAchievement) + ' target';
   $('visitTotal').textContent = idr.format(ctx.visitsReal);
   $('visitRate').textContent = pctText(ctx.visitAchievement);
-  const bestBranch = [...DATA.branches]
-    .sort((a, b) => sharePct(b.visitsReal, b.visitsTarget) - sharePct(a.visitsReal, a.visitsTarget))[0];
+  const bestBranch = [...DATA.branches].sort((a, b) => b.visitsReal - a.visitsReal)[0];
   $('visitBest').textContent = bestBranch.short;
 
   const stockBadge = $('stockBadge');

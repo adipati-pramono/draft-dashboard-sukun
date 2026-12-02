@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#171412" />
+  <meta name="theme-color" content="#1f173e" />
   <title>Detail Piutang — Sukun Group</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d97706'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='bold' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f173e'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='bold' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -74,6 +74,15 @@
       <path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
       <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
     </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+    </symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+    </symbol>
   </svg>
 
   <div class="app">
@@ -129,6 +138,27 @@
             <svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg>Stok Produk
           </a>
         </div>
+        <div class="nav-group">
+          <div class="nav-label">Analitik</div>
+          <a class="nav-link" href="index.html#cabang" data-nav="cabang">
+            <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Performa Cabang
+          </a>
+          <a class="nav-link" href="index.html#insight" data-nav="insight">
+            <svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg>Insight
+          </a>
+          <a class="nav-link" href="index.html#action-plan" data-nav="action-plan">
+            <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Action Plan
+          </a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label">Master Data</div>
+          <a class="nav-link" href="admin/index.html">
+            <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Customer Toko
+          </a>
+          <a class="nav-link" href="admin/products.html">
+            <svg class="icon" aria-hidden="true"><use href="#i-package"/></svg>Produk
+          </a>
+        </div>
       </nav>
 
       <div class="sidebar-foot">
@@ -179,7 +209,7 @@
         <div class="page-head">
           <div>
             <h1>Detail Piutang</h1>
-            <p>Analisis umur piutang usaha menurut cabang, customer, dan sales.</p>
+            <p>Analisis umur piutang usaha menurut cabang, DJO, outlet/customer, produk, dan sales.</p>
           </div>
           <div class="page-actions">
             <a class="btn ghost" href="index.html#piutang">
@@ -192,8 +222,10 @@
         </div>
 
         <div class="pov-tabs" role="tablist" aria-label="Sudut pandang laporan">
-          <button type="button" class="pov-tab active" data-pov="cabang" role="tab">Cabang <span class="count">6</span></button>
-          <button type="button" class="pov-tab" data-pov="customer" role="tab">Customer <span class="count">8</span></button>
+          <button type="button" class="pov-tab active" data-pov="cabang" role="tab">Cabang <span class="count">65</span></button>
+          <button type="button" class="pov-tab" data-pov="djo" role="tab">DJO <span class="count">65</span></button>
+          <button type="button" class="pov-tab" data-pov="outlet" role="tab">Outlet/Customer <span class="count">290</span></button>
+          <button type="button" class="pov-tab" data-pov="produk" role="tab">Produk <span class="count">5</span></button>
           <button type="button" class="pov-tab" data-pov="sales" role="tab">Sales <span class="count">5</span></button>
         </div>
 
@@ -250,7 +282,7 @@
                 <h2 id="chartTitle">Aging Piutang per Cabang</h2>
                 <p id="chartSub">Komposisi umur piutang per cabang (juta rupiah)</p>
               </div>
-              <span class="badge neutral" id="chartBadge">C01 Jakarta</span>
+              <span class="badge neutral" id="chartBadge">C01 Semarang</span>
             </div>
             <div class="chart-box tall">
               <canvas id="chartAging" aria-label="Grafik aging piutang per entitas" role="img"></canvas>
@@ -311,26 +343,40 @@
 
   <script src="js/vendor/chart.umd.min.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/branches.js"></script>
+  <script src="js/customers.js"></script>
   <script>
+    const DJO_ENTITIES = SUKUN_BRANCHES.map(branch => {
+      const customers = SUKUN_CUSTOMERS_BY_BRANCH.get(branch.code) || [];
+      const total = key => Math.round(
+        customers.reduce((sum, customer) => sum + customer[key], 0) * 10
+      ) / 10;
+      return {
+        name: 'DJO ' + branch.district + ' (' + branch.code + ')',
+        lancar: total('lancar'),
+        b30: total('b30'),
+        b60: total('b60'),
+        b90: total('b90')
+      };
+    });
+
     const ENTITIES = {
-      cabang: [
-        { name: 'C01 Jakarta', lancar: 170, b30: 72, b60: 32, b90: 12.4 },
-        { name: 'C02 Surabaya', lancar: 120, b30: 52, b60: 30, b90: 12.8 },
-        { name: 'C03 Semarang', lancar: 90, b30: 36, b60: 18, b90: 8.6 },
-        { name: 'C04 Bandung', lancar: 58, b30: 24, b60: 12, b90: 7.2 },
-        { name: 'C05 Medan', lancar: 30, b30: 18, b60: 14, b90: 6.4 },
-        { name: 'C06 Makassar', lancar: 12, b30: 8, b60: 6, b90: 13 }
-      ],
-      customer: [
-        { name: 'PT Sumber Rejeki', lancar: 110, b30: 46, b60: 20, b90: 10.4 },
-        { name: 'UD Makmur Abadi', lancar: 88, b30: 34, b60: 14, b90: 6.8 },
-        { name: 'CV Tiga Bintang', lancar: 50, b30: 28, b60: 12, b90: 8.6 },
-        { name: 'PT Anugerah Jaya', lancar: 80, b30: 26, b60: 12, b90: 6.6 },
-        { name: 'Toko Sinar Jaya', lancar: 58, b30: 22, b60: 10, b90: 6.2 },
-        { name: 'UD Berkah Sentosa', lancar: 54, b30: 20, b60: 10, b90: 4.4 },
-        { name: 'PT Mitra Niaga', lancar: 30, b30: 20, b60: 16, b90: 6.6 },
-        { name: 'CV Karya Mandiri', lancar: 10, b30: 14, b60: 18, b90: 10.8 }
-      ],
+      cabang: SUKUN_BRANCHES.map(branch => ({
+        name: branch.name,
+        lancar: branch.lancar,
+        b30: branch.b30,
+        b60: branch.b60,
+        b90: branch.b90
+      })),
+      djo: DJO_ENTITIES,
+      outlet: SUKUN_CUSTOMER_ENTITIES.map(customer => ({
+        name: customer.name,
+        lancar: customer.lancar,
+        b30: customer.b30,
+        b60: customer.b60,
+        b90: customer.b90
+      })),
+      produk: [],
       sales: [
         { name: 'Citra M.', lancar: 140, b30: 56, b60: 26, b90: 16.6 },
         { name: 'Andi P.', lancar: 120, b30: 50, b60: 22, b90: 12.8 },
@@ -342,23 +388,25 @@
 
     const POV_META = {
       cabang: { label: 'Cabang', singular: 'Cabang', entityLabel: 'Jumlah Cabang' },
-      customer: { label: 'Customer', singular: 'Customer', entityLabel: 'Jumlah Customer' },
+      djo: { label: 'DJO', singular: 'DJO', entityLabel: 'Jumlah DJO' },
+      outlet: { label: 'Outlet/Customer', singular: 'Outlet/Customer', entityLabel: 'Jumlah Outlet/Customer' },
+      produk: { label: 'Produk', singular: 'Produk', entityLabel: 'Jumlah Produk' },
       sales: { label: 'Sales', singular: 'Sales', entityLabel: 'Jumlah Sales' }
     };
 
     const AGING = [
-      { key: 'lancar', label: 'Lancar', color: '#0f766e' },
-      { key: 'b30', label: '1–30 hari', color: '#d97706' },
-      { key: 'b60', label: '31–60 hari', color: '#f59e0b' },
+      { key: 'lancar', label: 'Lancar', color: '#2f5d8a' },
+      { key: 'b30', label: '1–30 hari', color: '#564aa3' },
+      { key: 'b60', label: '31–60 hari', color: '#7c70c9' },
       { key: 'b90', label: '> 60 hari', color: '#dc2626' }
     ];
 
     const AVATAR_COLORS = [
-      { bg: '#fef3c7', fg: '#92400e' },
-      { bg: '#ccfbf1', fg: '#0f766e' },
-      { bg: '#e0e7ff', fg: '#4338ca' },
-      { bg: '#ffe4e6', fg: '#be123c' },
-      { bg: '#ede9fe', fg: '#6d28d9' },
+      { bg: '#efecfb', fg: '#2c2456' },
+      { bg: '#e4eef7', fg: '#2f5d8a' },
+      { bg: '#e7e3f7', fg: '#4b3f9a' },
+      { bg: '#f3e8ef', fg: '#9b4b70' },
+      { bg: '#ede9fe', fg: '#6a5aae' },
       { bg: '#dcfce7', fg: '#15803d' }
     ];
 
@@ -375,8 +423,35 @@
       return acc;
     }, { total: 0, lancar: 0, b30: 0, b60: 0, b90: 0 });
 
+    const PRODUCT_BASE = [
+      { name: 'Sukun Special', omzet: 1420 },
+      { name: 'Sukun Executive', omzet: 1265 },
+      { name: 'Sukun Premiere', omzet: 742 },
+      { name: 'Sukun Kingsize Filter', omzet: 654 },
+      { name: 'Sukun 2000', omzet: 540 }
+    ];
+
+    const PRODUCT_WEIGHTS = PRODUCT_BASE.map(product =>
+      product.omzet * (0.85 + (sukunCustomerHash(product.name) % 31) / 100));
+    const splitProductTenths = total =>
+      splitBranchTotal(Math.round(total * 10), PRODUCT_WEIGHTS).map(value => value / 10);
+    const PRODUCT_AGING = {
+      lancar: splitProductTenths(TOTAL.lancar),
+      b30: splitProductTenths(TOTAL.b30),
+      b60: splitProductTenths(TOTAL.b60),
+      b90: splitProductTenths(TOTAL.b90)
+    };
+
+    ENTITIES.produk = PRODUCT_BASE.map((product, index) => ({
+      name: product.name,
+      lancar: PRODUCT_AGING.lancar[index],
+      b30: PRODUCT_AGING.b30[index],
+      b60: PRODUCT_AGING.b60[index],
+      b90: PRODUCT_AGING.b90[index]
+    }));
+
     const params = new URLSearchParams((location.hash || '').replace(/^#/, '') || location.search);
-    const validPov = ['cabang', 'customer', 'sales'];
+    const validPov = ['cabang', 'djo', 'outlet', 'produk', 'sales'];
     let pov = validPov.includes(params.get('pov')) ? params.get('pov') : 'cabang';
     let sortKey = 'total';
     let sortDir = -1;
@@ -423,7 +498,7 @@
 
     const renderChart = () => {
       if (typeof Chart === 'undefined') return;
-      const rows = sortedRows();
+      const rows = sortedRows().slice(0, 12);
       if (agingChart) agingChart.destroy();
 
       agingChart = new Chart($('chartAging'), {
@@ -461,14 +536,14 @@
               stacked: true,
               beginAtZero: true,
               border: { display: false },
-              grid: { color: '#f1efeb' },
-              ticks: { color: '#a8a29e', font: { size: 10.5 }, callback: v => v + ' jt' }
+              grid: { color: '#efeadd' },
+              ticks: { color: '#a9a2c2', font: { size: 10.5 }, callback: v => v + ' jt' }
             },
             y: {
               stacked: true,
               border: { display: false },
               grid: { display: false },
-              ticks: { color: '#44403c', font: { size: 11 } }
+              ticks: { color: '#4c4667', font: { size: 11 } }
             }
           }
         }
@@ -535,6 +610,8 @@
 
       document.querySelectorAll('.pov-tab').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.pov === pov);
+        const count = btn.querySelector('.count');
+        if (count) count.textContent = ENTITIES[btn.dataset.pov].length;
       });
       setSidebarActive('piutang');
 
@@ -596,5 +673,6 @@
 
     renderAll();
   </script>
+  <script src="js/breakdown.js"></script>
 </body>
 </html>

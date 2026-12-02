@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#171412" />
+  <meta name="theme-color" content="#1f173e" />
   <title>Detail Omzet — Sukun Group</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d97706'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='bold' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f173e'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='bold' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -76,6 +76,15 @@
     <symbol id="i-arrow-down-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="m7 7 10 10"/><path d="M17 7v10H7"/>
     </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+    </symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+    </symbol>
   </svg>
 
   <div class="app">
@@ -131,6 +140,27 @@
             <svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg>Stok Produk
           </a>
         </div>
+        <div class="nav-group">
+          <div class="nav-label">Analitik</div>
+          <a class="nav-link" href="index.html#cabang" data-nav="cabang">
+            <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Performa Cabang
+          </a>
+          <a class="nav-link" href="index.html#insight" data-nav="insight">
+            <svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg>Insight
+          </a>
+          <a class="nav-link" href="index.html#action-plan" data-nav="action-plan">
+            <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Action Plan
+          </a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label">Master Data</div>
+          <a class="nav-link" href="admin/index.html">
+            <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Customer Toko
+          </a>
+          <a class="nav-link" href="admin/products.html">
+            <svg class="icon" aria-hidden="true"><use href="#i-package"/></svg>Produk
+          </a>
+        </div>
       </nav>
 
       <div class="sidebar-foot">
@@ -181,7 +211,7 @@
         <div class="page-head">
           <div>
             <h1>Detail Omzet</h1>
-            <p>Rincian omzet penjualan dan quantity menurut produk, cabang, customer, dan sales.</p>
+            <p>Rincian omzet penjualan dan quantity menurut cabang, DJO, outlet/customer, produk, dan sales.</p>
           </div>
           <div class="page-actions">
             <a class="btn ghost" href="index.html#omzet">
@@ -206,9 +236,10 @@
         </div>
 
         <div class="pov-tabs" role="tablist" aria-label="Sudut pandang laporan">
+          <button type="button" class="pov-tab" data-pov="cabang" role="tab">Cabang <span class="count">65</span></button>
+          <button type="button" class="pov-tab" data-pov="djo" role="tab">DJO <span class="count">65</span></button>
+          <button type="button" class="pov-tab" data-pov="outlet" role="tab">Outlet/Customer <span class="count">290</span></button>
           <button type="button" class="pov-tab active" data-pov="produk" role="tab">Produk <span class="count">5</span></button>
-          <button type="button" class="pov-tab" data-pov="cabang" role="tab">Cabang <span class="count">6</span></button>
-          <button type="button" class="pov-tab" data-pov="customer" role="tab">Customer <span class="count">8</span></button>
           <button type="button" class="pov-tab" data-pov="sales" role="tab">Sales <span class="count">5</span></button>
         </div>
 
@@ -329,7 +360,24 @@
 
   <script src="js/vendor/chart.umd.min.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/branches.js"></script>
+  <script src="js/customers.js"></script>
   <script>
+    const DJO_ENTITIES = SUKUN_BRANCHES.map(branch => {
+      const customers = SUKUN_CUSTOMERS_BY_BRANCH.get(branch.code) || [];
+      const omzet = customers.reduce((total, customer) => total + customer.omzet, 0);
+      const qty = customers.reduce((total, customer) => total + customer.qty, 0);
+      const weighted = omzet
+        ? customers.reduce((total, customer) => total + customer.growth * customer.omzet, 0) / omzet
+        : 0;
+      return {
+        name: 'DJO ' + branch.district + ' (' + branch.code + ')',
+        omzet,
+        qty,
+        growth: Math.round(weighted * 10) / 10
+      };
+    });
+
     const ENTITIES = {
       produk: [
         { name: 'Sukun Special', omzet: 1420, qty: 380000, growth: 14.2 },
@@ -338,24 +386,19 @@
         { name: 'Sukun Kingsize Filter', omzet: 654, qty: 214000, growth: 5.1 },
         { name: 'Sukun 2000', omzet: 540, qty: 150500, growth: -6.3 }
       ],
-      cabang: [
-        { name: 'C01 Jakarta', omzet: 1245, qty: 335000, growth: 12.8 },
-        { name: 'C02 Surabaya', omzet: 1010, qty: 282000, growth: 8.4 },
-        { name: 'C03 Semarang', omzet: 864, qty: 241000, growth: 6.9 },
-        { name: 'C04 Bandung', omzet: 742, qty: 207000, growth: 10.1 },
-        { name: 'C05 Medan', omzet: 468, qty: 133000, growth: -3.6 },
-        { name: 'C06 Makassar', omzet: 292, qty: 86500, growth: 4.7 }
-      ],
-      customer: [
-        { name: 'PT Sumber Rejeki', omzet: 812, qty: 224000, growth: 15.6 },
-        { name: 'UD Makmur Abadi', omzet: 748, qty: 208000, growth: 7.2 },
-        { name: 'CV Tiga Bintang', omzet: 665, qty: 186000, growth: 4.9 },
-        { name: 'PT Anugerah Jaya', omzet: 598, qty: 168000, growth: 11.3 },
-        { name: 'Toko Sinar Jaya', omzet: 512, qty: 142000, growth: -1.8 },
-        { name: 'UD Berkah Sentosa', omzet: 468, qty: 131000, growth: 6.4 },
-        { name: 'PT Mitra Niaga', omzet: 438, qty: 122000, growth: 2.7 },
-        { name: 'CV Karya Mandiri', omzet: 380, qty: 103500, growth: -4.2 }
-      ],
+      cabang: SUKUN_BRANCHES.map(branch => ({
+        name: branch.name,
+        omzet: branch.omzet,
+        qty: branch.qty,
+        growth: branch.growth
+      })),
+      djo: DJO_ENTITIES,
+      outlet: SUKUN_CUSTOMER_ENTITIES.map(customer => ({
+        name: customer.name,
+        omzet: customer.omzet,
+        qty: customer.qty,
+        growth: customer.growth
+      })),
       sales: [
         { name: 'Citra M.', omzet: 1145, qty: 318000, growth: 13.9 },
         { name: 'Andi P.', omzet: 1060, qty: 294000, growth: 8.7 },
@@ -366,9 +409,10 @@
     };
 
     const POV_META = {
-      produk: { label: 'Produk', singular: 'Produk', entityLabel: 'Jumlah Produk' },
       cabang: { label: 'Cabang', singular: 'Cabang', entityLabel: 'Jumlah Cabang' },
-      customer: { label: 'Customer', singular: 'Customer', entityLabel: 'Jumlah Customer' },
+      djo: { label: 'DJO', singular: 'DJO', entityLabel: 'Jumlah DJO' },
+      outlet: { label: 'Outlet/Customer', singular: 'Outlet/Customer', entityLabel: 'Jumlah Outlet/Customer' },
+      produk: { label: 'Produk', singular: 'Produk', entityLabel: 'Jumlah Produk' },
       sales: { label: 'Sales', singular: 'Sales', entityLabel: 'Jumlah Sales' }
     };
 
@@ -383,23 +427,23 @@
     };
 
     const RANK_COLORS = {
-      penjualan: ['#7c2d12', '#92400e', '#b45309', '#c2710d', '#d97706', '#e8890a', '#f59e0b', '#fbbf24'],
-      quantity: ['#134e4a', '#115e59', '#0f766e', '#0d9488', '#14b8a6', '#2dd4bf', '#5eead4', '#99f6e4']
+      penjualan: ['#221a45', '#2c2456', '#3d327a', '#7e72c4', '#564aa3', '#9489d2', '#7c70c9', '#a79ce6'],
+      quantity: ['#1e3a5f', '#24456d', '#2f5d8a', '#376fa1', '#4d88b8', '#6ba4cd', '#94bfdc', '#b9d6e8']
     };
 
     const AVATAR_COLORS = [
-      { bg: '#fef3c7', fg: '#92400e' },
-      { bg: '#ccfbf1', fg: '#0f766e' },
-      { bg: '#e0e7ff', fg: '#4338ca' },
-      { bg: '#ffe4e6', fg: '#be123c' },
-      { bg: '#ede9fe', fg: '#6d28d9' },
+      { bg: '#efecfb', fg: '#2c2456' },
+      { bg: '#e4eef7', fg: '#2f5d8a' },
+      { bg: '#e7e3f7', fg: '#4b3f9a' },
+      { bg: '#f3e8ef', fg: '#9b4b70' },
+      { bg: '#ede9fe', fg: '#6a5aae' },
       { bg: '#dcfce7', fg: '#15803d' }
     ];
 
-    const COMP_COLORS = ['#d97706', '#0f766e', '#4338ca', '#be123c', '#7c3aed', '#a8a29e'];
+    const COMP_COLORS = ['#564aa3', '#2f5d8a', '#4b3f9a', '#9b4b70', '#7f6fc0', '#a9a2c2'];
 
     const params = new URLSearchParams((location.hash || '').replace(/^#/, '') || location.search);
-    const validPov = ['produk', 'cabang', 'customer', 'sales'];
+    const validPov = ['cabang', 'djo', 'outlet', 'produk', 'sales'];
     let pov = validPov.includes(params.get('pov')) ? params.get('pov') : 'produk';
     let metric = params.get('metrik') === 'quantity' ? 'quantity' : 'penjualan';
     let sortKey = null;
@@ -464,7 +508,7 @@
 
     const renderChart = () => {
       if (typeof Chart === 'undefined') return;
-      const rows = sortedByMetric();
+      const rows = sortedByMetric().slice(0, 12);
       const colors = RANK_COLORS[metric];
       const ctx = $('chartRank');
 
@@ -497,13 +541,13 @@
             x: {
               beginAtZero: true,
               border: { display: false },
-              grid: { color: '#f1efeb' },
-              ticks: { color: '#a8a29e', font: { size: 10.5 }, callback: formatAxis }
+              grid: { color: '#efeadd' },
+              ticks: { color: '#a9a2c2', font: { size: 10.5 }, callback: formatAxis }
             },
             y: {
               border: { display: false },
               grid: { display: false },
-              ticks: { color: '#44403c', font: { size: 11 } }
+              ticks: { color: '#4c4667', font: { size: 11 } }
             }
           }
         }
@@ -526,7 +570,7 @@
       }
 
       $('contribList').innerHTML = top.map((item, index) => {
-        const color = COMP_COLORS[index] || '#a8a29e';
+        const color = COMP_COLORS[index] || '#a9a2c2';
         const share = item.value / total * 100;
         return `
           <div class="contrib-item">
@@ -567,7 +611,7 @@
                 <td class="num ${focusCol === 'qty' ? 'is-focus' : ''}">${idr.format(row.qty)} btg</td>
                 <td>
                   <div class="contrib">
-                    <div class="progress"><i style="width:${share}%;background:${metric === 'penjualan' ? '#d97706' : '#0f766e'}"></i></div>
+                    <div class="progress"><i style="width:${share}%;background:${metric === 'penjualan' ? '#564aa3' : '#2f5d8a'}"></i></div>
                     <b>${pctText(share)}</b>
                   </div>
                 </td>
@@ -604,6 +648,8 @@
       });
       document.querySelectorAll('.pov-tab').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.pov === pov);
+        const count = btn.querySelector('.count');
+        if (count) count.textContent = ENTITIES[btn.dataset.pov].length;
       });
       setSidebarActive(metric === 'quantity' ? 'quantity' : 'omzet');
 
@@ -682,5 +728,6 @@
 
     renderAll();
   </script>
+  <script src="js/breakdown.js"></script>
 </body>
 </html>

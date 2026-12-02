@@ -1,7 +1,7 @@
 # TASK.md — Breakdown Development Dashboard Report & Customer Management
 
 > **Produk:** Dashboard Report (Business Intelligence) & Dashboard Customer Management — Sukun Group
-> **Sumber analisis:** `draft-dashboard-sukun/`, `dashboard-bi-cust/`, `dashboard-admin/`
+> **Sumber analisis:** `sukun-branches.md`, `sukun-customers.md`, `draft-dashboard-sukun/`, `dashboard-bi-cust/` (BI), `dashboard-bi-cust/admin/` (customer & produk)
 > **Versi dokumen:** 1.2 · **Tanggal:** 25 Nov 2026
 > **Status awal seluruh task:** `Todo`
 
